@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Postlane contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Plan social posts, capture ideas and reuse hashtag sets. Postlane runs offline in your browser.">
+  <title>Postlane · Content planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#planner" aria-label="Postlane home">
+        <svg width="35" height="35" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="11" fill="#5449E9"/>
+          <path d="M7 25 13 11h5.5l-6 14zm8.5 0 6-14H27l-6 14z" fill="white"/>
+          <path d="m24 25 3.5-8L31 25z" fill="#D6FC82"/>
+        </svg>Postlane
+      </a>
+      <nav aria-label="Workspace">
+        <a href="#planner" data-page="planner"><span data-icon="calendar"></span>Planner</a>
+        <a href="#ideas" data-page="ideas"><span data-icon="bulb"></span>Idea bank</a>
+        <a href="#sets" data-page="sets"><span data-icon="hash"></span>Hashtag sets</a>
+      </nav>
+      <div class="tools">
+        <div class="pop">
+          <button class="btn" id="dataBtn" aria-expanded="false" aria-controls="dataMenu">
+            <span data-icon="download"></span>Data<span data-icon="down"></span>
+          </button>
+          <div id="dataMenu" class="dropdown" hidden>
+            <button data-action="csv"><span data-icon="table"></span>Export posts as CSV</button>
+            <button data-action="backup"><span data-icon="download"></span>Save JSON backup</button>
+            <button data-action="import"><span data-icon="upload"></span>Restore JSON backup</button>
+            <button data-action="clear" id="clearMenu"><span data-icon="trash"></span>Remove samples</button>
+          </div>
+        </div>
+        <button class="iconbtn" id="help" title="Quick guide" aria-label="Quick guide"><span data-icon="help"></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Please enable JavaScript to use Postlane.</noscript>
+    <div class="alert" id="warning" role="alert" hidden></div>
+    <div class="heading">
+      <h1 id="heading">Content planner</h1>
+      <label class="search"><span data-icon="search"></span><input type="search" id="search" aria-label="Search posts" placeholder="Search posts…"></label>
+      <button class="btn primary" id="create"><span data-icon="plus"></span><span id="createLabel">New post</span></button>
+    </div>
+    <section id="planning" aria-label="Calendar controls">
+      <div class="toolbar">
+        <div class="dates">
+          <div class="arrows">
+            <button title="Previous week" aria-label="Previous week" id="prev"><span data-icon="left"></span></button>
+            <button title="Next week" aria-label="Next week" id="next"><span data-icon="right"></span></button>
+          </div>
+          <button id="range" title="Jump to date"></button>
+          <button class="btn small" id="today">Today</button>
+        </div>
+        <div class="filters">
+          <label class="selector"><span data-icon="sliders"></span><select id="platform" aria-label="Filter by platform"></select><span data-icon="down"></span></label>
+          <div class="switch" role="group" aria-label="View">
+            <button id="week"><span data-icon="columns"></span>Week</button>
+            <button id="list"><span data-icon="list"></span>List</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div id="content"></div>
+    <div id="legend"></div>
+    <footer>
+      <span id="saved"></span>
+      <button data-action="clear" id="sampleBtn" hidden>Remove sample content</button>
+    </footer>
+  </main>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <div class="toast" role="status" id="toast" hidden></div>
+  <script src="planner.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
